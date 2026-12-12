@@ -1,0 +1,21 @@
+
+                    FocusedMenuItem(
+                        title: Text(
+                          'Pick Color',
+                          style: TextStyle(
+                              fontFamily: Theme.of(context).fontFamily,
+                              fontSize: screenFactor * 0.03,
+                              color: Theme.of(context).colorScheme.onSecondary),
+                        ),
+                        backgroundColor: Theme.of(context).colorScheme.primary,
+                        onPressed: () async {
+                          final result = await showPickColorDialog(context);
+                          if (result != null && result[0]) {
+                            setState(() {
+                              Provider.of<NoteData>(context, listen: false)
+                                  .changeNoteColor(
+                                      result[1], filteredNotes, index);
+                            });
+                          }
+                        },
+                        trailingIcon: const Icon(Icons.color_lens)),

@@ -1,0 +1,179 @@
+Text(
+                      'Pinned Notes',
+                      textAlign: TextAlign.start,
+                      style: TextStyle(fontFamily: Theme.of(context).fontFamily, fontSize: 20),
+                    ),
+                    GridView.builder(
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 1,
+                          crossAxisSpacing: 10,
+                          mainAxisSpacing: 8,
+                        ),
+                        scrollDirection: Axis.horizontal,
+                        itemCount: filteredPinnedNotes.length,
+                        itemBuilder: (context, index) {
+                          return pinnedNotesCard(
+                              context, index, screenFactor, 3);
+                        },
+                      ),
+                      Text(
+                      'Notes',
+                      textAlign: TextAlign.start,
+                      style: TextStyle(fontFamily: Theme.of(context).fontFamily, fontSize: 20),
+                    ),
+                    filteredNotes.isNotEmpty
+                            ? isGridView
+                                ? MasonryGridView.builder(
+                                    gridDelegate:
+                                        const SliverSimpleGridDelegateWithFixedCrossAxisCount(
+                                            crossAxisCount: 2),
+                                    mainAxisSpacing: 0,
+                                    crossAxisSpacing: 5,
+                                    itemCount: filteredNotes.length,
+                                    itemBuilder: (context, index) {
+                                      // Aquí debes construir el widget que representa una nota
+                                      return notesCard(
+                                          context, index, screenFactor, 7);
+                                    },
+                                  )
+                                : SizedBox(
+                                    height: screenFactor * 0.5,
+                                    child: ListView.builder(
+                                      itemCount: filteredNotes.length,
+                                      itemBuilder: (context, index) {
+                                        return notesCard(
+                                            context, index, screenFactor, 5);
+                                      },
+                                    ),
+                                  )
+                            : Center(
+                                child: Text(
+                                    AppLocalizations.of(context)!.emptyNotes,
+                                    style: TextStyle(
+                                        fontFamily: Theme.of(context).fontFamily,
+                                        fontSize: screenFactor * 0.05,
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .onPrimary)))
+
+
+
+-----------------------------TITLE NOTE CARD-----------------------------------
+TextSpan(
+                    
+                    text: '${filteredPinnedNotes[index].title} \n',
+                    style: TextStyle(
+                      fontFamily: 'Poppins',
+                      color: Theme.of(context).colorScheme.onPrimary,
+                      fontWeight: FontWeight.bold,
+                      fontSize: screenFactor * 0.025,
+                    ),)
+-----------------------------CONTENT NOTE CARD---------------------------------------------------
+TextSpan(
+                        text: element is TextElement
+                            ? element.controller.text
+                            : '',
+                        style: TextStyle(
+                          fontFamily: 'Poppins',
+                          color: Theme.of(context).colorScheme.onPrimary,
+                          fontWeight: FontWeight.normal,
+                          fontSize: screenFactor * 0.02,
+                        ),
+                      )
+
+-----------------------------DATETIME NOTE CARD--------------------------------------------------
+Text(
+                      DateFormat.yMd('en')
+                          .format(filteredPinnedNotes[index].createdTime),
+                      style: TextStyle(
+                        fontFamily: 'Poppins',
+                        fontSize: screenFactor * 0.0175,
+                        fontStyle: FontStyle.italic,
+                        fontWeight: FontWeight.w100,
+                        color: Theme.of(context).colorScheme.onPrimary,
+                      ),
+                    ),
+---------------------------MENU NOTE CARD -------------------------------------------------------
+FocusedMenuHolder(
+                  menuWidth: 150,
+                  openWithTap: true,
+                  onPressed: () {},
+                  menuItems: [
+                    FocusedMenuItem(
+                        title: Text(
+                          'Delete',
+                          style: TextStyle(
+                              fontFamily: 'Poppins',
+                              fontSize: screenFactor * 0.03,
+                              color: Colors.white),
+                        ),
+                        onPressed: () async {
+                          final result = await confirmDeleteDialog(context);
+                          if (result != null && result) {
+                            Provider.of<NoteData>(context, listen: false)
+                                .deleteNote(filteredNotes[index], true);
+                            setState(() {});
+                          }
+                        },
+                        backgroundColor: Colors.red.shade700,
+                        trailingIcon: const Icon(
+                          Icons.delete_rounded,
+                          color: Colors.white,
+                        )),
+                    FocusedMenuItem(
+                        title: Text(
+                          'Favorite',
+                          style: TextStyle(
+                              fontFamily: 'Poppins',
+                              fontSize: screenFactor * 0.03,
+                              color: Theme.of(context).colorScheme.onSecondary),
+                        ),
+                        backgroundColor: Theme.of(context).colorScheme.primary,
+                        onPressed: () {},
+                        trailingIcon:
+                            const Icon(Icons.favorite_outline_rounded)),
+                    FocusedMenuItem(
+                        title: Text(
+                          'Unpin Note',
+                          style: TextStyle(
+                              fontFamily: 'Poppins',
+                              fontSize: screenFactor * 0.03,
+                              color: Theme.of(context).colorScheme.onSecondary),
+                        ),
+                        backgroundColor: Theme.of(context).colorScheme.primary,
+                        onPressed: () {
+                          outerLoop:
+                          for (int i = 0; i < notes.length; i++) {
+                            for (int b = 0;
+                                b < filteredPinnedNotes.length;
+                                b++) {
+                              if (filteredPinnedNotes[b] == notes[i]) {
+                                changeIsPinned(i);
+                                break outerLoop; // Sale del bucle exterior
+                              }
+                            }
+                          }
+                        },
+                        trailingIcon: const Icon(MyIcons.pin_outline)),
+                    FocusedMenuItem(
+                        backgroundColor: Theme.of(context).colorScheme.primary,
+                        title: Text(
+                          'Share',
+                          style: TextStyle(
+                              fontFamily: 'Poppins',
+                              fontSize: screenFactor * 0.03,
+                              color: Theme.of(context).colorScheme.onSecondary),
+                        ),
+                        onPressed: () async {
+                          await Share.share(
+                            '${filteredNotes[index].title} \n ${DateFormat('EEE MMM d, yyyy h:mm a').format(filteredNotes[index].lastModified)} \n ${filteredNotes[index].content} ',
+                          );
+                        },
+                        trailingIcon: const Icon(Icons.share)),
+                  ],
+                  child: Icon(
+                    Icons.more_vert_rounded,
+                    size: screenFactor * 0.06,
+                    color: Theme.of(context).colorScheme.onPrimary,
+                  )),

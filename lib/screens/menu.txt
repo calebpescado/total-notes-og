@@ -1,0 +1,63 @@
+FocusedMenuHolder(
+                    menuWidth: 150,
+                    openWithTap: true,
+                    onPressed: () {},
+                    menuItems: [
+                      FocusedMenuItem(
+                          title: Text(
+                            'Delete',
+                            style: TextStyle(
+                                fontFamily: Theme.of(context).fontFamily,
+                                fontSize: screenFactor * 0.03,
+                                color: Colors.white),
+                          ),
+                          onPressed: () async {
+                            final result = await confirmDeleteDialog(context);
+                            if (result != null && result) {
+                              Provider.of<NoteData>(context, listen: false)
+                                  .deleteNote(filteredNotes[index], true);
+                              setState(() {});
+                            }
+                          },
+                          backgroundColor: Colors.red.shade700,
+                          trailingIcon: const Icon(
+                            Icons.delete_rounded,
+                            color: Colors.white,
+                          )),
+                      FocusedMenuItem(
+                          title: Text(
+                            'Favorite',
+                            style: TextStyle(
+                                fontFamily: Theme.of(context).fontFamily,
+                                fontSize: screenFactor * 0.03,
+                                color:
+                                    Theme.of(context).colorScheme.onSecondary),
+                          ),
+                          backgroundColor:
+                              Theme.of(context).colorScheme.primary,
+                          onPressed: () {},
+                          trailingIcon:
+                              const Icon(Icons.favorite_outline_rounded)),
+                      FocusedMenuItem(
+                          backgroundColor:
+                              Theme.of(context).colorScheme.primary,
+                          title: Text(
+                            'Share',
+                            style: TextStyle(
+                                fontFamily: Theme.of(context).fontFamily,
+                                fontSize: screenFactor * 0.03,
+                                color:
+                                    Theme.of(context).colorScheme.onSecondary),
+                          ),
+                          onPressed: () async {
+                            await Share.share(
+                              '${filteredNotes[index].title} \n ${DateFormat('EEE MMM d, yyyy h:mm a').format(filteredNotes[index].modifiedTime)} \n ${filteredNotes[index].content} ',
+                            );
+                          },
+                          trailingIcon: const Icon(Icons.share)),
+                    ],
+                    child: Icon(
+                      Icons.more_vert_rounded,
+                      size: screenFactor * 0.06,
+                      color: Theme.of(context).colorScheme.onPrimary,
+                    ))

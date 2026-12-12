@@ -1,0 +1,28 @@
+TextField(
+                            onChanged: (value) {
+                              final selection = _contentController.selection;
+                              changes.add(Change(
+                                  _contentController.text,
+                                  () => _contentController.text = value,
+                                  (oldValue) =>
+                                      _contentController.text = oldValue));
+                              _contentController.selection = selection;
+                            },
+                            controller: _contentController,
+                            style: TextStyle(
+                              fontFamily: Theme.of(context).fontFamily,
+                              fontSize: screenFactor * 0.04,
+                              color: Theme.of(context).colorScheme.onPrimary,
+                            ),
+                            textAlign: TextAlign.justify,
+                            maxLines: null,
+                            decoration: InputDecoration(
+                              border: InputBorder.none,
+                              hintText:
+                                  AppLocalizations.of(context)!.contentHintText,
+                              hintStyle: TextStyle(
+                                  fontFamily: Theme.of(context).fontFamily,
+                                  color: Theme.of(context).hintColor,
+                                  fontSize: screenFactor * 0.04),
+                            ),
+                          ),

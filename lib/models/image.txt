@@ -1,0 +1,90 @@
+GestureDetector(
+                            onTap: () {
+                              showModalBottomSheet(
+                                backgroundColor:
+                                    Theme.of(context).colorScheme.primary,
+                                context: context,
+                                builder: (context) {
+                                  return Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      ListTile(
+                                          leading: Icon(
+                                            Icons.camera_alt,
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .onPrimary,
+                                          ),
+                                          title: Text('Camera',
+                                              style: TextStyle(
+                                                  color: Theme.of(context)
+                                                      .colorScheme
+                                                      .onPrimary,
+                                                  fontFamily: Theme.of(context).fontFamily,
+                                                  fontSize:
+                                                      screenFactor * 0.0375)),
+                                          onTap: () {
+                                            pickImage(ImageSource.camera);
+                                            Navigator.of(context).pop();
+                                          }),
+                                      ListTile(
+                                          leading: Icon(
+                                            Icons.image,
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .onPrimary,
+                                          ),
+                                          title: Text('Gallery',
+                                              style: TextStyle(
+                                                  color: Theme.of(context)
+                                                      .colorScheme
+                                                      .onPrimary,
+                                                  fontFamily: Theme.of(context).fontFamily,
+                                                  fontSize:
+                                                      screenFactor * 0.0375)),
+                                          onTap: () {
+                                            pickImage(ImageSource.gallery);
+                                            Navigator.of(context).pop();
+                                          })
+                                    ],
+                                  );
+                                },
+                              );
+                            },
+                            child: Container(
+                              height: 200,
+                              child: _image != null
+                                  ? Image.file(
+                                      _image!,
+                                      height: screenFactor * 0.1,
+                                      fit: BoxFit.contain,
+                                    )
+                                  : Container(
+                                      height: screenFactor * 0.1,
+                                      decoration: BoxDecoration(
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .secondary),
+                                      child: Center(
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            const Icon(Icons.image),
+                                            SizedBox(
+                                              width: screenFactor * 0.01,
+                                            ),
+                                            Text(
+                                              'Add an Image for the note here',
+                                              style: TextStyle(
+                                                  fontFamily: Theme.of(context).fontFamily,
+                                                  color: Theme.of(context)
+                                                      .colorScheme
+                                                      .onSecondary),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                            ),
+                          ),

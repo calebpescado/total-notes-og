@@ -1,0 +1,28 @@
+onTap: () async {
+                  final result = await Navigator.push(
+                    context,
+                    CupertinoPageRoute(
+                      builder: (BuildContext context) =>
+                          EditScreen(note: filteredNotes[index]),
+                    ),
+                  );
+                  if (result != null) {
+                    int originalIndex = notes.indexOf(filteredNotes[index]);
+
+                    Note editedNote = Note(
+                      id: notes[originalIndex].id,
+                      colorId: notes[originalIndex].colorId,
+                      title: result[0],
+                      content: result[1],
+                      noteImage: result[2],
+                      modifiedTime: DateTime.now(),
+                      categories: notes[originalIndex].categories,
+                    );
+                    Provider.of<NoteData>(context, listen: false)
+                        .deleteNote(notes[index], false);
+                    Provider.of<NoteData>(context, listen: false)
+                        .addNewNote(editedNote);
+
+                    filteredNotes = notes;
+                  }
+                },

@@ -1,0 +1,38 @@
+if (filteredNotes.isNotEmpty)
+                            isGridView
+                                ? Container(
+                                    height: screenFactor * 0.5,
+                                    child: MasonryGridView.builder(
+                                      gridDelegate:
+                                          const SliverSimpleGridDelegateWithFixedCrossAxisCount(
+                                              crossAxisCount: 2),
+                                      mainAxisSpacing: 0,
+                                      crossAxisSpacing: 5,
+                                      itemCount: filteredNotes.length,
+                                      itemBuilder: (context, index) {
+                                        // Aquí debes construir el widget que representa una nota
+                                        return notesCard(
+                                            context, index, screenFactor, 7);
+                                      },
+                                    ),
+                                  )
+                                : Container(
+                                  height: screenFactor * 0.8,
+                                    child: ListView.builder(
+                                      itemCount: filteredNotes.length,
+                                      itemBuilder: (context, index) {
+                                        return notesCard(
+                                            context, index, screenFactor, 5);
+                                      },
+                                    ),
+                                  )
+                          else
+                            Center(
+                                child: Text(
+                                    AppLocalizations.of(context)!.emptyNotes,
+                                    style: TextStyle(
+                                        fontFamily: 'Poppins',
+                                        fontSize: screenFactor * 0.05,
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .onPrimary)))
